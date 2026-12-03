@@ -1,0 +1,121 @@
+id,language,text,sentiment,theme
+CH001,en,"Ordered a kettle last Tuesday, it turned up on Saturday with a dented lid. Not impressed.",negative,damaged_packaging
+CH002,en,Ten days since I sent the shoes back and still no refund. Support keeps saying it is in process.,negative,refund_delay
+CH003,en,"Honestly the fabric feels better than I expected for this price, would buy again.",positive,great_quality
+CH004,en,The app froze three times while paying and I had to restart the whole thing.,negative,app_crash
+CH005,en,"Package arrived a full day before the promised date, nicely wrapped too.",positive,fast_delivery
+CH006,en,"It's okay. Does what it says, nothing special.",neutral,general_neutral
+CH007,en,Charged me an extra 80 rupees for shipping that wasn't mentioned on the product page.,negative,hidden_charges
+CH008,en,The earbuds stopped working after two weeks. Left channel is completely dead.,negative,poor_quality
+CH009,en,Customer care agent was genuinely kind and sorted my issue in one call.,positive,helpful_support
+CH010,en,Size L fits like a medium. Had to return it.,negative,size_fit
+CH011,en,"Great, another delivery that will arrive tomorrow for the fifth day running. Brilliant.",negative,delivery_delay
+CH012,en,Milk packet was already sour when it reached me.,negative,stale_expired
+CH013,en,"Payment went through but the order shows failed, and the money was deducted.",negative,payment_failure
+CH014,en,"Got exactly what I ordered, packaging was fine, delivery on time.",positive,
+CH015,en,Wrong colour sent. I ordered black and received navy.,negative,wrong_item
+CH016,en,Nobody has replied to my complaint in a week.,negative,unresponsive_support
+CH017,en,Price at checkout was higher than the listing price.,negative,price_discrepancy
+CH018,en,"Decent value for money, though the delivery took a bit long.",neutral,
+CH019,en,Love the new phone! Camera is superb and battery lasts all day.,positive,great_quality
+CH020,en,The rep was rude and hung up on me.,negative,rude_support
+CH021,hinglish,"Order kiya tha Monday ko, abhi tak nahi aaya, 6 din ho gaye.",negative,delivery_delay
+CH022,hinglish,"Product ekdum mast hai, paisa vasool.",positive,good_value
+CH023,hinglish,"Refund ka bola tha 3 din mein, ek hafta ho gaya paisa nahi aaya.",negative,refund_delay
+CH024,hinglish,"Kurta ka size bahut chhota nikla, M order kiya tha lekin S jaisa hai.",negative,size_fit
+CH025,hinglish,"Delivery bohot fast thi, kal order kiya aaj mil gaya.",positive,fast_delivery
+CH026,hinglish,"Theek-thaak hai, na bura na accha.",neutral,general_neutral
+CH027,hinglish,"App baar baar hang ho raha hai checkout pe, bahut irritating.",negative,app_crash
+CH028,hinglish,"Box poora toota hua aaya, andar ka glass bhi crack tha.",negative,damaged_packaging
+CH029,hinglish,"Customer care wale ne achhe se help kiya, thanks.",positive,helpful_support
+CH030,hinglish,"Chips ke packet expire ho chuke the, kaise bhej diya aapne?",negative,stale_expired
+CH031,hinglish,"Kya baat hai, 5 din mein ek parcel bhi nahi aa saka. Waah!",negative,delivery_delay
+CH032,hinglish,Payment cut ho gaya but order confirm nahi hua.,negative,payment_failure
+CH033,hinglish,"Quality kaafi solid hai, bilkul original lag raha hai.",positive,great_quality
+CH034,hinglish,"Alag item bhej diya, maine blue order kiya tha ye red hai.",negative,wrong_item
+CH035,hinglish,"Shipping charge last step pe dikha, pehle bataya hi nahi.",negative,hidden_charges
+CH036,hinglish,"Koi reply hi nahi deta complaint ka, 8 din ho gaye.",negative,unresponsive_support
+CH037,hinglish,Aadmi ne badtameezi se baat ki call par.,negative,rude_support
+CH038,hinglish,Headphone 10 din mein hi kharab ho gaya.,negative,poor_quality
+CH039,hinglish,"Ok ok product hai, price ke hisaab se thik.",neutral,general_neutral
+CH040,hinglish,"Bahut badhiya experience raha, sab kuch time pe mila.",positive,other_positive
+CH041,hi,"ऑर्डर किए हुए एक हफ्ता हो गया, अभी तक डिलीवरी नहीं हुई।",negative,delivery_delay
+CH042,hi,"प्रोडक्ट की क्वालिटी शानदार है, पैसे वसूल।",positive,
+CH043,hi,"रिफंड के लिए दो हफ्ते से इंतज़ार कर रहा हूँ, कोई जवाब नहीं।",negative,refund_delay
+CH044,hi,"कुर्ता बहुत टाइट है, साइज़ चार्ट सही नहीं था।",negative,size_fit
+CH045,hi,"अगले ही दिन सामान मिल गया, बहुत तेज़ डिलीवरी।",positive,fast_delivery
+CH046,hi,"ठीक है, कुछ खास नहीं।",neutral,general_neutral
+CH047,hi,"ऐप बार-बार बंद हो जाता है, पेमेंट नहीं हो पाया।",negative,app_crash
+CH048,hi,डिब्बा पूरा पिचका हुआ आया और कप टूटा मिला।,negative,damaged_packaging
+CH049,hi,सपोर्ट वाले ने बहुत अच्छे से मदद की।,positive,helpful_support
+CH050,hi,"दूध की थैली खराब निकली, एक्सपायरी डेट निकल चुकी थी।",negative,stale_expired
+CH051,hi,"वाह, पाँच दिन में भी पार्सल नहीं पहुँचा, कमाल की सर्विस है।",negative,delivery_delay
+CH052,hi,पैसे कट गए लेकिन ऑर्डर कन्फर्म नहीं हुआ।,negative,payment_failure
+CH053,hi,"गलत सामान भेज दिया, मैंने नीला मँगाया था।",negative,wrong_item
+CH054,hi,"डिलीवरी चार्ज बाद में दिखाया, पहले नहीं बताया।",negative,hidden_charges
+CH055,hi,शिकायत का कोई जवाब नहीं मिला।,negative,unresponsive_support
+CH056,hi,कर्मचारी ने बदतमीज़ी से बात की।,negative,rude_support
+CH057,hi,ईयरफोन एक हफ्ते में ही खराब हो गए।,negative,poor_quality
+CH058,hi,"सब कुछ ठीक था, समय पर मिल गया।",positive,other_positive
+CH059,hi,कीमत चेकआउट पर ज़्यादा दिखाई गई।,negative,price_discrepancy
+CH060,hi,"औसत प्रोडक्ट है, इतना ही।",neutral,general_neutral
+CH061,bn,"গত মঙ্গলবার কেটলি অর্ডার করেছিলাম, শনিবার এল, ঢাকনাটা তুবড়ানো। একদম পছন্দ হয়নি।",negative,damaged_packaging
+CH062,bn,"জুতো ফেরত পাঠিয়েছি দশ দিন হয়ে গেল, এখনও টাকা ফেরত আসেনি। সাপোর্ট শুধু বলছে প্রক্রিয়া চলছে।",negative,refund_delay
+CH063,bn,"অ্যাপটা পেমেন্টের সময় তিনবার আটকে গেল, পুরোটা আবার চালু করতে হলো।",negative,app_crash
+CH064,bn,"এই দামে কাপড়টা আশার চেয়ে অনেক ভালো, আবার কিনব।",positive,great_quality
+CH065,bn,"পরদিন সকালেই হাতে পেয়ে গেলাম, দারুণ পরিষেবা।",positive,fast_delivery
+CH066,bn,"মোটামুটি চলে, তেমন কিছু বলার নেই।",neutral,general_neutral
+CH067,mr,"मागच्या मंगळवारी किटली मागवली होती, शनिवारी आली आणि झाकण चेपलेले होते. अजिबात समाधान नाही.",negative,damaged_packaging
+CH068,mr,"बूट परत पाठवून दहा दिवस झाले, अजून पैसे आले नाहीत. सपोर्ट फक्त प्रक्रिया सुरू आहे असे सांगतो.",negative,refund_delay
+CH069,mr,"पैसे भरताना अॅप तीन वेळा हँग झाले, सगळे परत सुरू करावे लागले.",negative,app_crash
+CH070,mr,"या किमतीत कापड अपेक्षेपेक्षा खूपच चांगले निघाले, पुन्हा घेईन.",positive,great_quality
+CH071,mr,"दुसऱ्याच दिवशी सकाळी हातात मिळाले, उत्तम सेवा.",positive,fast_delivery
+CH072,mr,"ठीकठाक आहे, विशेष काही सांगण्यासारखे नाही.",neutral,general_neutral
+CH073,te,"గత మంగళవారం కెటిల్ ఆర్డర్ చేశాను, శనివారం వచ్చింది, మూత నొక్కుకుపోయి ఉంది. అస్సలు నచ్చలేదు.",negative,damaged_packaging
+CH074,te,"బూట్లు తిరిగి పంపి పది రోజులైంది, ఇంకా డబ్బులు రాలేదు. సపోర్ట్ ప్రాసెస్‌లో ఉందని మాత్రమే చెబుతోంది.",negative,refund_delay
+CH075,te,"చెల్లింపు సమయంలో యాప్ మూడుసార్లు హ్యాంగ్ అయింది, మొత్తం మళ్లీ ప్రారంభించాల్సి వచ్చింది.",negative,app_crash
+CH076,te,"ఈ ధరకు బట్ట అనుకున్నదానికంటే చాలా బాగుంది, మళ్లీ కొంటాను.",positive,great_quality
+CH077,te,"మరుసటి రోజు ఉదయానికే చేతికి అందింది, చాలా మంచి సేవ.",positive,fast_delivery
+CH078,te,"ఫర్వాలేదు, ప్రత్యేకంగా చెప్పడానికి ఏమీ లేదు.",neutral,general_neutral
+CH079,ta,"கடந்த செவ்வாய் கெட்டில் ஆர்டர் செய்தேன், சனிக்கிழமை வந்தது, மூடி நசுங்கி இருந்தது. சுத்தமாக பிடிக்கவில்லை.",negative,damaged_packaging
+CH080,ta,"காலணிகளை திருப்பி அனுப்பி பத்து நாள் ஆகிறது, இன்னும் பணம் வரவில்லை. சப்போர்ட் நடைமுறையில் உள்ளது என்று மட்டும் சொல்கிறது.",negative,refund_delay
+CH081,ta,"பணம் செலுத்தும் போது செயலி மூன்று முறை முடங்கியது, எல்லாவற்றையும் மீண்டும் தொடங்க வேண்டியதாயிற்று.",negative,app_crash
+CH082,ta,"இந்த விலைக்கு துணி எதிர்பார்த்ததை விட மிகவும் நன்றாக இருக்கிறது, மீண்டும் வாங்குவேன்.",positive,great_quality
+CH083,ta,"மறுநாள் காலையிலேயே கைக்கு வந்துவிட்டது, அருமையான சேவை.",positive,fast_delivery
+CH084,ta,"பரவாயில்லை, குறிப்பிட்டுச் சொல்ல ஒன்றுமில்லை.",neutral,general_neutral
+CH085,gu,"ગયા મંગળવારે કેટલ મંગાવી હતી, શનિવારે આવી અને ઢાંકણ દબાયેલું હતું. જરાય ગમ્યું નહીં.",negative,damaged_packaging
+CH086,gu,"બૂટ પાછા મોકલ્યાને દસ દિવસ થયા, હજી પૈસા આવ્યા નથી. સપોર્ટ ફક્ત પ્રક્રિયા ચાલુ છે એમ કહે છે.",negative,refund_delay
+CH087,gu,"ચૂકવણી વખતે એપ ત્રણ વાર અટકી ગઈ, બધું ફરી શરૂ કરવું પડ્યું.",negative,app_crash
+CH088,gu,"આ ભાવમાં કાપડ ધાર્યા કરતાં ઘણું સારું નીકળ્યું, ફરી ખરીદીશ.",positive,great_quality
+CH089,gu,"બીજા દિવસે સવારે જ હાથમાં આવી ગયું, ખૂબ સરસ સેવા.",positive,fast_delivery
+CH090,gu,"ચાલે એવું છે, ખાસ કહેવા જેવું કંઈ નથી.",neutral,general_neutral
+CH091,ur,پچھلے منگل کو کیتلی منگوائی تھی، ہفتے کو پہنچی اور ڈھکن پچکا ہوا تھا۔ بالکل پسند نہیں آیا۔,negative,damaged_packaging
+CH092,ur,جوتے واپس بھیجے دس دن ہو گئے، ابھی تک پیسے نہیں آئے۔ سپورٹ بس یہی کہتی ہے کہ کارروائی جاری ہے۔,negative,refund_delay
+CH093,ur,ادائیگی کے وقت ایپ تین بار اٹک گئی، پورا عمل دوبارہ شروع کرنا پڑا۔,negative,app_crash
+CH094,ur,اس قیمت میں کپڑا توقع سے کہیں بہتر نکلا، دوبارہ خریدوں گا۔,positive,great_quality
+CH095,ur,اگلے دن صبح ہی ہاتھ میں آ گیا، بہت اچھی سروس۔,positive,fast_delivery
+CH096,ur,گزارا ہو جاتا ہے، کچھ خاص کہنے کو نہیں۔,neutral,general_neutral
+CH097,kn,"ಕಳೆದ ಮಂಗಳವಾರ ಕೆಟಲ್ ಆರ್ಡರ್ ಮಾಡಿದ್ದೆ, ಶನಿವಾರ ಬಂತು, ಮುಚ್ಚಳ ಜಜ್ಜಿ ಹೋಗಿತ್ತು. ಸ್ವಲ್ಪವೂ ಇಷ್ಟವಾಗಲಿಲ್ಲ.",negative,damaged_packaging
+CH098,kn,"ಶೂ ವಾಪಸ್ ಕಳಿಸಿ ಹತ್ತು ದಿನ ಆಯಿತು, ಇನ್ನೂ ಹಣ ಬಂದಿಲ್ಲ. ಸಪೋರ್ಟ್ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ ಎಂದಷ್ಟೇ ಹೇಳುತ್ತದೆ.",negative,refund_delay
+CH099,kn,"ಪಾವತಿ ಮಾಡುವಾಗ ಆ್ಯಪ್ ಮೂರು ಬಾರಿ ಹ್ಯಾಂಗ್ ಆಯಿತು, ಎಲ್ಲವನ್ನೂ ಮತ್ತೆ ಶುರು ಮಾಡಬೇಕಾಯಿತು.",negative,app_crash
+CH100,kn,"ಈ ಬೆಲೆಗೆ ಬಟ್ಟೆ ನಿರೀಕ್ಷೆಗಿಂತ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ, ಮತ್ತೆ ಕೊಳ್ಳುತ್ತೇನೆ.",positive,great_quality
+CH101,kn,"ಮರುದಿನ ಬೆಳಿಗ್ಗೆಯೇ ಕೈಗೆ ಸಿಕ್ಕಿತು, ತುಂಬಾ ಒಳ್ಳೆಯ ಸೇವೆ.",positive,fast_delivery
+CH102,kn,"ಪರವಾಗಿಲ್ಲ, ಹೇಳುವಂತಹ ವಿಶೇಷ ಏನೂ ಇಲ್ಲ.",neutral,general_neutral
+CH103,or,"ଗତ ମଙ୍ଗଳବାର କେଟଲ୍ ଅର୍ଡର କରିଥିଲି, ଶନିବାର ଆସିଲା ଏବଂ ଢାଙ୍କୁଣୀ ଚାପି ହୋଇଯାଇଥିଲା। ଆଦୌ ଭଲ ଲାଗିଲା ନାହିଁ।",negative,damaged_packaging
+CH104,or,"ଜୋତା ଫେରାଇ ଦଶ ଦିନ ହେଲା, ଏପର୍ଯ୍ୟନ୍ତ ଟଙ୍କା ଆସିନାହିଁ। ସପୋର୍ଟ କେବଳ ପ୍ରକ୍ରିୟା ଚାଲିଛି ବୋଲି କହୁଛି।",negative,refund_delay
+CH105,or,"ପେମେଣ୍ଟ ସମୟରେ ଆପ୍ ତିନିଥର ଅଟକିଗଲା, ସବୁକିଛି ପୁଣି ଆରମ୍ଭ କରିବାକୁ ପଡ଼ିଲା।",negative,app_crash
+CH106,or,"ଏହି ଦାମରେ କପଡ଼ା ଆଶାଠାରୁ ବହୁତ ଭଲ ଥିଲା, ପୁଣି କିଣିବି।",positive,great_quality
+CH107,or,"ପରଦିନ ସକାଳୁ ହାତକୁ ମିଳିଗଲା, ବହୁତ ଭଲ ସେବା।",positive,fast_delivery
+CH108,or,"ଠିକ୍ ଠାକ୍, ଖାସ୍ କହିବାକୁ କିଛି ନାହିଁ।",neutral,general_neutral
+CH109,ml,"കഴിഞ്ഞ ചൊവ്വാഴ്ച കെറ്റിൽ ഓർഡർ ചെയ്തു, ശനിയാഴ്ച എത്തി, അടപ്പ് ചതഞ്ഞിരുന്നു. ഒട്ടും ഇഷ്ടപ്പെട്ടില്ല.",negative,damaged_packaging
+CH110,ml,"ഷൂസ് തിരികെ അയച്ചിട്ട് പത്തു ദിവസമായി, ഇതുവരെ പണം കിട്ടിയില്ല. സപ്പോർട്ട് പ്രക്രിയയിലാണെന്ന് മാത്രം പറയുന്നു.",negative,refund_delay
+CH111,ml,"പണം അടയ്ക്കുമ്പോൾ ആപ്പ് മൂന്നു തവണ ഹാങ് ആയി, എല്ലാം വീണ്ടും തുടങ്ങേണ്ടി വന്നു.",negative,app_crash
+CH112,ml,"ഈ വിലയ്ക്ക് തുണി പ്രതീക്ഷിച്ചതിലും വളരെ മികച്ചതാണ്, വീണ്ടും വാങ്ങും.",positive,great_quality
+CH113,ml,"പിറ്റേന്ന് രാവിലെ തന്നെ കയ്യിൽ കിട്ടി, വളരെ നല്ല സേവനം.",positive,fast_delivery
+CH114,ml,"കുഴപ്പമില്ല, എടുത്തു പറയാൻ ഒന്നുമില്ല.",neutral,general_neutral
+CH115,pa,"ਪਿਛਲੇ ਮੰਗਲਵਾਰ ਕੇਤਲੀ ਮੰਗਵਾਈ ਸੀ, ਸ਼ਨੀਵਾਰ ਨੂੰ ਆਈ ਤੇ ਢੱਕਣ ਪਿਚਕਿਆ ਹੋਇਆ ਸੀ। ਬਿਲਕੁਲ ਪਸੰਦ ਨਹੀਂ ਆਈ।",negative,damaged_packaging
+CH116,pa,"ਬੂਟ ਵਾਪਸ ਭੇਜੇ ਦਸ ਦਿਨ ਹੋ ਗਏ, ਹਾਲੇ ਤੱਕ ਪੈਸੇ ਨਹੀਂ ਆਏ। ਸਪੋਰਟ ਬੱਸ ਇਹੀ ਕਹਿੰਦੀ ਹੈ ਕਿ ਕਾਰਵਾਈ ਚੱਲ ਰਹੀ ਹੈ।",negative,refund_delay
+CH117,pa,"ਭੁਗਤਾਨ ਵੇਲੇ ਐਪ ਤਿੰਨ ਵਾਰ ਹੈਂਗ ਹੋ ਗਈ, ਸਭ ਕੁਝ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰਨਾ ਪਿਆ।",negative,app_crash
+CH118,pa,"ਇਸ ਕੀਮਤ ਵਿੱਚ ਕੱਪੜਾ ਉਮੀਦ ਨਾਲੋਂ ਕਿਤੇ ਵਧੀਆ ਨਿਕਲਿਆ, ਦੁਬਾਰਾ ਖਰੀਦਾਂਗਾ।",positive,great_quality
+CH119,pa,"ਅਗਲੇ ਦਿਨ ਸਵੇਰੇ ਹੀ ਹੱਥ ਵਿੱਚ ਆ ਗਿਆ, ਬਹੁਤ ਵਧੀਆ ਸੇਵਾ।",positive,fast_delivery
+CH120,pa,"ਚੱਲ ਜਾਂਦਾ ਹੈ, ਖਾਸ ਕਹਿਣ ਵਾਲੀ ਕੋਈ ਗੱਲ ਨਹੀਂ।",neutral,general_neutral

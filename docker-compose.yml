@@ -1,0 +1,26 @@
+# docker compose up -d api              -> dashboard and API on http://127.0.0.1:8000 (this computer only)
+# docker compose run --rm scheduler     -> one scheduled pipeline run (publishes if monitoring is not ALERT, sends alerts if set up)
+# docker compose run --rm api python -m voicesageai.ops.users create --username me --role admin   -> the first user
+# HTTPS for other people: docker compose -f docker-compose.yml -f docker-compose.https.yml up -d   (see docs/runbook.md section 9)
+# Everything mutable lives in ./data (raw feed, runs, current.json, users, sessions.db, notify.json, sso.json, logs).
+# Secrets are passed from your shell environment, never written into files: VOICESAGE_SLACK_WEBHOOK, VOICESAGE_SMTP_PASSWORD, VOICESAGE_SSO_SECRET.
+x-env: &env
+  VOICESAGE_NLP_MODEL: "${VOICESAGE_NLP_MODEL:-tfidf}"   # set to "transformer" together with TRANSFORMER=1 at build time
+  VOICESAGE_SLACK_WEBHOOK:
+  VOICESAGE_SMTP_PASSWORD:
+  VOICESAGE_SSO_SECRET:
+services:
+  api:
+    build: { context: ., args: { TRANSFORMER: "${TRANSFORMER:-0}" } }
+    image: voicesageai:latest
+    ports: ["127.0.0.1:8000:8000"]   # loopback only; the HTTPS overlay puts a proxy in front for everyone else
+    volumes: ["./data:/app/data"]
+    environment: *env
+    restart: unless-stopped
+  scheduler:
+    image: voicesageai:latest
+    profiles: ["jobs"]
+    volumes: ["./data:/app/data"]
+    environment: *env
+    command: ["python", "-m", "voicesageai.ops.scheduler", "--raw", "data/raw", "--data", "data",
+              "--truth", "data/ground_truth", "--annotations", "data/annotations/annotations.csv"]

@@ -1,0 +1,5 @@
+# {$DOMAIN} is a public name (Caddy fetches a Let's Encrypt certificate) or "localhost" (a locally trusted test certificate).
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy api:8000
+}

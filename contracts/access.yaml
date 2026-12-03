@@ -1,0 +1,16 @@
+# Role-based access for the API. Roles grant scopes; routes require a scope (see api/auth.py).
+#   company : company-wide KPIs, segments and the all-themes overview (not given to department roles)
+#   metrics : themes, priorities, risk, alerts, recommendations, issues. Department roles see only their own department's themes.
+#   text    : review text (Voices tab, quotes inside recommendations); department roles see only their department's reviews
+#   export  : CSV downloads
+#   resolve : change an issue's status (pending / in process / resolved); department heads, for their own department only
+#   users   : create and manage user accounts
+#   admin   : monitoring, run history, audit log, the resolution log
+version: 2
+rate_limit_per_minute: 120
+roles:
+  viewer:    {label: "User",            scopes: [company, metrics]}
+  analyst:   {label: "Analyst",         scopes: [company, metrics, text, export]}
+  admin:     {label: "Admin",           scopes: [company, metrics, text, export, users, admin]}
+  dept_user: {label: "Department User", scopes: [metrics, text], department_scoped: true}
+  dept_head: {label: "Department Head", scopes: [metrics, text, resolve], department_scoped: true}

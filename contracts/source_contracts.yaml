@@ -1,0 +1,137 @@
+# Source data contracts for InsightRetail India (synthetic + public-review hybrid).
+# Single source of truth: validators, docs and the generator all read this file.
+version: 1
+client: InsightRetail India
+reference_values:
+  category: [Electronics, Fashion, Grocery, Home & Kitchen, Beauty & Personal Care]
+  channel: [App, Website, Marketplace, Store]
+  region: [North, South, East, West, Central]
+  city_tier: [Tier 1, Tier 2, Tier 3]
+  order_status: [Delivered, Cancelled, Returned, In Transit]
+  feedback_source: [survey, review, social]
+  language: [en, hinglish, hi, bn, mr, te, ta, gu, ur, kn, or, ml, pa]
+  issue_category: [Delivery, Product Quality, Refund/Return, Payment, Pricing, App/Website, Customer Service, Other]
+
+tables:
+  customers:
+    description: One row per customer.
+    grain: customer
+    primary_key: [customer_id]
+    fields:
+      customer_id:        {type: string,  nullable: false}
+      signup_date:        {type: date,    nullable: false}
+      city:               {type: string,  nullable: false}
+      state:              {type: string,  nullable: false}
+      region:             {type: string,  nullable: false, allowed_ref: region}
+      city_tier:          {type: string,  nullable: false, allowed_ref: city_tier}
+      acquisition_channel: {type: string, nullable: false, allowed_ref: channel}
+      loyalty_tier:       {type: string,  nullable: true,  allowed: [Bronze, Silver, Gold]}
+
+  products:
+    description: One row per sellable SKU.
+    grain: product
+    primary_key: [product_id]
+    fields:
+      product_id:   {type: string,  nullable: false}
+      sku:          {type: string,  nullable: false}
+      product_name: {type: string,  nullable: false}
+      category:     {type: string,  nullable: false, allowed_ref: category}
+      sub_category: {type: string,  nullable: false}
+      brand:        {type: string,  nullable: false}
+      mrp:          {type: float,   nullable: false, min: 0}
+      unit_cost:    {type: float,   nullable: false, min: 0}
+
+  orders:
+    description: One row per order (header).
+    grain: order
+    primary_key: [order_id]
+    foreign_keys:
+      - {field: customer_id, references: customers.customer_id}
+    fields:
+      order_id:       {type: string,   nullable: false}
+      customer_id:    {type: string,   nullable: false}
+      order_ts:       {type: datetime, nullable: false}
+      channel:        {type: string,   nullable: false, allowed_ref: channel}
+      status:         {type: string,   nullable: false, allowed_ref: order_status}
+      payment_method: {type: string,   nullable: false, allowed: [UPI, Card, COD, NetBanking, Wallet]}
+      order_value:    {type: float,    nullable: false, min: 0}
+      discount:       {type: float,    nullable: false, min: 0}
+      shipping_fee:   {type: float,    nullable: false, min: 0}
+
+  order_items:
+    description: One row per product line within an order.
+    grain: order line
+    primary_key: [order_id, product_id]
+    foreign_keys:
+      - {field: order_id,   references: orders.order_id}
+      - {field: product_id, references: products.product_id}
+    fields:
+      order_id:   {type: string, nullable: false}
+      product_id: {type: string, nullable: false}
+      quantity:   {type: int,    nullable: false, min: 1}
+      unit_price: {type: float,  nullable: false, min: 0}
+
+  deliveries:
+    description: One row per shipped order; fulfilment and return outcome.
+    grain: order
+    primary_key: [order_id]
+    foreign_keys:
+      - {field: order_id, references: orders.order_id}
+    fields:
+      order_id:        {type: string, nullable: false}
+      promised_date:   {type: date,   nullable: false}
+      delivered_date:  {type: date,   nullable: true}
+      courier:         {type: string, nullable: false}
+      delivery_status: {type: string, nullable: false, allowed: [Delivered, Delayed, Failed, In Transit]}
+      return_flag:     {type: bool,   nullable: false}
+      refund_amount:   {type: float,  nullable: false, min: 0}
+
+  support_tickets:
+    description: One row per customer support interaction.
+    grain: ticket
+    primary_key: [ticket_id]
+    foreign_keys:
+      - {field: customer_id, references: customers.customer_id}
+      - {field: order_id,    references: orders.order_id}
+    fields:
+      ticket_id:      {type: string,   nullable: false}
+      order_id:       {type: string,   nullable: true}
+      customer_id:    {type: string,   nullable: false}
+      created_ts:     {type: datetime, nullable: false}
+      resolved_ts:    {type: datetime, nullable: true}
+      contact_channel: {type: string,  nullable: false, allowed: [Phone, Chat, Email, Social]}
+      issue_category: {type: string,   nullable: false, allowed_ref: issue_category}
+      priority:       {type: string,   nullable: false, allowed: [Low, Medium, High]}
+      status:         {type: string,   nullable: false, allowed: [Open, Resolved, Escalated]}
+      csat_score:     {type: int,      nullable: true,  min: 1, max: 5}
+      reopened_flag:  {type: bool,     nullable: false}
+      ticket_text:    {type: string,   nullable: true}
+
+  feedback:
+    description: One row per piece of customer feedback (survey, review or social post).
+    grain: feedback item
+    primary_key: [feedback_id]
+    foreign_keys:
+      - {field: customer_id, references: customers.customer_id}
+      - {field: order_id,    references: orders.order_id}
+      - {field: product_id,  references: products.product_id}
+    fields:
+      feedback_id:   {type: string,   nullable: false}
+      source:        {type: string,   nullable: false, allowed_ref: feedback_source}
+      customer_id:   {type: string,   nullable: true}   # social posts may be unlinked
+      order_id:      {type: string,   nullable: true}
+      product_id:    {type: string,   nullable: true}
+      created_ts:    {type: datetime, nullable: false}
+      rating:        {type: int,      nullable: true, min: 1, max: 5}
+      nps_score:     {type: int,      nullable: true, min: 0, max: 10}
+      feedback_text: {type: string,   nullable: false}
+      language:      {type: string,   nullable: false, allowed_ref: language}
+
+# Generator-only ground truth. NEVER loaded into the product; used solely to evaluate NLP recovery.
+ground_truth_tables:
+  planted_issues:
+    description: Known themes injected into synthetic feedback, with scope and severity.
+    fields: [issue_id, theme, category, region, start_date, end_date, severity]
+  feedback_labels:
+    description: True sentiment and theme per synthetic feedback item.
+    fields: [feedback_id, true_sentiment, true_theme]

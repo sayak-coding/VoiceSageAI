@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voicesageai"
+version = "0.1.0"
+description = "VoiceSageAI: Customer Voice Intelligence and Business Decision Platform"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.2,<3",
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+warehouse = ["duckdb>=1.0"]
+nlp = ["scikit-learn>=1.4"]
+nlp-indic = ["sentence-transformers>=3.0", "indic-transliteration>=2.3"]
+nlp-deep = ["bertopic>=0.16", "transformers>=4.40", "torch"]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+sso = ["PyJWT[crypto]>=2.8"]
+e2e = ["playwright>=1.44"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voicesageai = ["nlp/langid_model.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B905"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/voicesageai/generator/lexicon.py" = ["E501"]
+"src/voicesageai/generator/world.py" = ["E501"]
+"src/voicesageai/generator/dirty.py" = ["E731"]
+"scripts/*.py" = ["E501"]
+"src/voicesageai/mining/*.py" = ["E501"]  # report-rendering strings
+"src/voicesageai/pipeline.py" = ["E501"]
+"src/voicesageai/decision/*.py" = ["E501"]  # long explanatory docstrings and report strings
+"src/voicesageai/ask/*.py" = ["E501"]  # question patterns and answer sentences
+"tests/test_ask.py" = ["E501"]
+"tests/e2e/*.py" = ["E501"]
+"tests/test_https.py" = ["E501"]
+"tests/test_impact.py" = ["E501"]
+"src/voicesageai/realdata/*.py" = ["E501"]  # keyword tables and URLs
+"tests/test_realdata.py" = ["E501"]
+"src/voicesageai/warehouse/tests.py" = ["E501"]  # SQL test strings read best on one line
+"src/voicesageai/nlp/*.py" = ["E501"]  # lexicons and report strings
+"src/voicesageai/intelligence/*.py" = ["E501"]
+"src/voicesageai/api/*.py" = ["E501"]  # SQL strings
+"src/voicesageai/ops/*.py" = ["E501"]
+"tests/test_intelligence.py" = ["E501"]
+"tests/test_nlp.py" = ["E501"]
+"tests/test_api.py" = ["E501"]
+"tests/test_ops.py" = ["E501"]
+"tests/test_phase2.py" = ["E501"]

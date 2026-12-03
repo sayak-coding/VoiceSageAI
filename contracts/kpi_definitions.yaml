@@ -1,0 +1,144 @@
+# KPI semantic layer: every metric is defined ONCE here and compiled into the warehouse table `kpi_monthly`.
+# Dashboards, the API and reports read kpi_monthly; they never re-derive a metric.
+# value = scale * SUM(num) / SUM(den)   (or SUM(num) when ratio: false)
+# Grain of kpi_monthly: kpi x calendar month x dimension x member. Cells with n < min_cell_n are suppressed.
+min_cell_n: 30
+
+kpis:
+  - id: 1
+    name: avg_rating
+    label: Average rating
+    unit: stars
+    good: up
+    from: >
+      fact_feedback f JOIN dim_date d ON d.date_key = f.date_key
+      JOIN dim_region r ON r.region_key = f.region_key JOIN dim_channel ch ON ch.channel_key = f.channel_key
+      JOIN dim_source s ON s.source_key = f.source_key JOIN dim_language l ON l.language_key = f.language_key
+      JOIN dim_product p ON p.product_key = f.product_key
+    where: f.rating IS NOT NULL
+    num: f.rating
+    den: "1"
+    dims: {region: r.region, channel: ch.channel, source: s.source, language: l.language, category: p.category}
+  - id: 2
+    name: csat
+    label: CSAT (% scoring 4 or 5)
+    unit: percent
+    good: up
+    from: >
+      fact_tickets t JOIN dim_date d ON d.date_key = t.date_key JOIN dim_region r ON r.region_key = t.region_key
+    where: t.csat_score IS NOT NULL
+    num: CASE WHEN t.csat_score >= 4 THEN 1 ELSE 0 END
+    den: "1"
+    scale: 100
+    dims: {region: r.region, contact_channel: t.contact_channel, issue_category: t.issue_category}
+  - id: 3
+    name: nps_proxy
+    label: NPS (proxy)
+    unit: points
+    good: up
+    from: >
+      fact_feedback f JOIN dim_date d ON d.date_key = f.date_key
+      JOIN dim_region r ON r.region_key = f.region_key JOIN dim_channel ch ON ch.channel_key = f.channel_key
+      JOIN dim_language l ON l.language_key = f.language_key JOIN dim_product p ON p.product_key = f.product_key
+    where: f.nps_score IS NOT NULL
+    num: CASE WHEN f.nps_score >= 9 THEN 1 WHEN f.nps_score <= 6 THEN -1 ELSE 0 END
+    den: "1"
+    scale: 100
+    dims: {region: r.region, channel: ch.channel, language: l.language, category: p.category}
+  - id: 6
+    name: repeat_purchase_90d
+    label: Repeat purchase within 90 days
+    unit: percent
+    good: up
+    from: >
+      fact_orders o JOIN dim_date d ON d.date_key = o.date_key JOIN dim_region r ON r.region_key = o.region_key
+      JOIN dim_channel ch ON ch.channel_key = o.channel_key
+    where: o.repeat_90d IS NOT NULL AND o.repeat_90d_eligible = 1
+    num: o.repeat_90d
+    den: "1"
+    scale: 100
+    dims: {region: r.region, channel: ch.channel}
+  - id: 7
+    name: avg_resolution_hours
+    label: Average resolution time
+    unit: hours
+    good: down
+    from: >
+      fact_tickets t JOIN dim_date d ON d.date_key = t.date_key JOIN dim_region r ON r.region_key = t.region_key
+    where: t.resolution_hours IS NOT NULL
+    num: t.resolution_hours
+    den: "1"
+    dims: {region: r.region, contact_channel: t.contact_channel, issue_category: t.issue_category}
+  - id: 8
+    name: reopen_rate
+    label: Reopen rate
+    unit: percent
+    good: down
+    from: >
+      fact_tickets t JOIN dim_date d ON d.date_key = t.date_key JOIN dim_region r ON r.region_key = t.region_key
+    where: t.resolved_date_key IS NOT NULL
+    num: t.reopened_flag
+    den: "1"
+    scale: 100
+    dims: {region: r.region, contact_channel: t.contact_channel, issue_category: t.issue_category}
+  - id: 9
+    name: on_time_delivery
+    label: On-time delivery rate
+    unit: percent
+    good: up
+    from: >
+      fact_orders o JOIN dim_date d ON d.date_key = o.date_key JOIN dim_region r ON r.region_key = o.region_key
+      JOIN dim_channel ch ON ch.channel_key = o.channel_key JOIN dim_courier c ON c.courier_key = o.courier_key
+    where: o.is_on_time IS NOT NULL
+    num: o.is_on_time
+    den: "1"
+    scale: 100
+    dims: {region: r.region, channel: ch.channel, courier: c.courier}
+  - id: 10
+    name: return_rate
+    label: Return rate
+    unit: percent
+    good: down
+    from: >
+      fact_orders o JOIN dim_date d ON d.date_key = o.date_key JOIN dim_region r ON r.region_key = o.region_key
+      JOIN dim_channel ch ON ch.channel_key = o.channel_key JOIN dim_courier c ON c.courier_key = o.courier_key
+    where: o.delivered_date_key IS NOT NULL
+    num: o.return_flag
+    den: "1"
+    scale: 100
+    dims: {region: r.region, channel: ch.channel, courier: c.courier}
+  - id: 4
+    name: negative_sentiment_rate
+    label: Negative sentiment rate
+    unit: percent
+    good: down
+    requires: fact_feedback_nlp
+    from: >
+      fact_feedback f JOIN fact_feedback_nlp n ON n.feedback_id = f.feedback_id JOIN dim_date d ON d.date_key = f.date_key
+      JOIN dim_region r ON r.region_key = f.region_key JOIN dim_channel ch ON ch.channel_key = f.channel_key
+      JOIN dim_source s ON s.source_key = f.source_key JOIN dim_language l ON l.language_key = f.language_key
+      JOIN dim_product p ON p.product_key = f.product_key
+    where: "1 = 1"
+    num: "CASE WHEN n.sentiment = 'negative' THEN 1 ELSE 0 END"
+    den: "1"
+    scale: 100
+    dims: {region: r.region, channel: ch.channel, source: s.source, language: l.language, category: p.category}
+  - id: 11
+    name: net_revenue
+    label: Net revenue
+    unit: INR
+    good: up
+    ratio: false
+    from: >
+      fact_orders o JOIN dim_date d ON d.date_key = o.date_key JOIN dim_region r ON r.region_key = o.region_key
+      JOIN dim_channel ch ON ch.channel_key = o.channel_key
+    where: "1 = 1"
+    num: o.net_revenue
+    den: "1"
+    dims: {region: r.region, channel: ch.channel}
+
+# KPIs with `requires:` are compiled only when that table exists (the NLP phase supplies fact_feedback_nlp).
+# KPI 5 theme prevalence has a different grain (month x slice x theme) and lives in the table `theme_monthly`.
+# 12 revenue at risk and 13 priority score arrive with the Phase 4 intelligence layer.
+delivered_elsewhere: {5: theme_monthly}
+deferred: [12, 13]

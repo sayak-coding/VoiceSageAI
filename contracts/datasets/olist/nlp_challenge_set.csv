@@ -1,0 +1,34 @@
+id,language,text,sentiment,theme
+PT001,pt,"Pedi há três semanas e o produto ainda não chegou, ninguém me dá uma previsão.",negative,delivery_delay
+PT002,pt,"A entrega atrasou muito, passou do prazo em mais de quinze dias.",negative,delivery_delay
+PT003,pt,Comprei para o aniversário do meu filho e chegou depois da festa. Atraso inaceitável.,negative,delivery_delay
+PT004,pt,"Até agora não recebi minha encomenda, o rastreio não atualiza.",negative,delivery_delay
+PT005,pt,A caixa chegou toda amassada e o produto veio com a tela quebrada.,negative,damaged_packaging
+PT006,pt,"Veio quebrado, a embalagem estava rasgada e sem proteção nenhuma.",negative,damaged_packaging
+PT007,pt,"Recebi um produto totalmente diferente do que pedi, cor e modelo errados.",negative,wrong_item
+PT008,pt,"Pedi uma geladeira e veio um fogão, enviaram o item errado.",negative,wrong_item
+PT009,pt,"Qualidade péssima, o produto parou de funcionar em dois dias.",negative,poor_quality
+PT010,pt,"Produto com defeito de fabricação, estragou na primeira semana de uso.",negative,poor_quality
+PT011,pt,"O anúncio diz uma coisa e o produto é outra, propaganda enganosa.",negative,not_as_described
+PT012,pt,"Não é igual à foto do site, material bem inferior ao descrito.",negative,not_as_described
+PT013,pt,"O tamanho é bem menor do que o informado, não serviu em ninguém.",negative,size_fit
+PT014,pt,"Chegou com a validade vencida, não pude consumir.",negative,stale_expired
+PT015,pt,Cancelei a compra e o estorno do dinheiro não foi feito até hoje.,negative,refund_delay
+PT016,pt,Devolvi o produto e ainda estou esperando o reembolso há um mês.,negative,refund_delay
+PT017,pt,Mandei várias mensagens para a loja e nunca me responderam.,negative,unresponsive_support
+PT018,pt,"Atendimento inexistente, ninguém resolve meu problema e não retornam contato.",negative,unresponsive_support
+PT019,pt,"O frete saiu muito mais caro do que o anunciado, cobrança abusiva.",negative,hidden_charges
+PT020,pt,"Experiência ruim, não recomendo a ninguém, fiquei decepcionado.",negative,other_negative
+PT021,pt,"Chegou antes do prazo, entrega super rápida, muito satisfeito.",positive,fast_delivery
+PT022,pt,"Recebi em dois dias, entrega rapidíssima, parabéns.",positive,fast_delivery
+PT023,pt,"Produto de excelente qualidade, exatamente como na foto.",positive,great_quality
+PT024,pt,"Material ótimo, acabamento perfeito, superou minhas expectativas.",positive,great_quality
+PT025,pt,"Ótimo custo benefício, preço muito bom pelo que entrega.",positive,good_value
+PT026,pt,"Barato e de boa qualidade, valeu cada centavo.",positive,good_value
+PT027,pt,"Fui muito bem atendido, resolveram meu problema rapidamente.",positive,helpful_support
+PT028,pt,"Adorei tudo, recomendo a loja, voltarei a comprar.",positive,other_positive
+PT029,pt,"Tudo certo com a compra, produto bom e sem problemas.",positive,other_positive
+PT030,pt,"Estou muito feliz com o que comprei, nota dez.",positive,other_positive
+PT031,pt,"O produto é razoável, nada de especial, cumpre o básico.",neutral,general_neutral
+PT032,pt,Chegou no prazo mas o produto é apenas mediano.,neutral,general_neutral
+PT033,pt,"Mais ou menos, esperava um pouco mais pelo preço.",neutral,general_neutral

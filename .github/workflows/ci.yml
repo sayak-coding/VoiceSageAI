@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -e ".[dev,nlp,api,sso]"
+      - run: ruff check src tests scripts
+      - run: pytest -q
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install -e ".[dev,nlp,api,sso,e2e]" duckdb
+      - run: playwright install --with-deps chromium
+      - run: cd dashboard && npm ci && npx vite build
+      - run: pytest -q tests/e2e
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t voicesageai:ci .
+      - run: docker run --rm --entrypoint python voicesageai:ci -c "import voicesageai, fastapi, jwt; print('image ok')"

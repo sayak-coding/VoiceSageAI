@@ -1,0 +1,22 @@
+# Playbook: what to do about each complaint theme, who owns it, and how to know it worked.
+# `department` decides who sees and may resolve the issue (see contracts/access.yaml); `owner` is the accountable title.
+# Used by intelligence/recommend.py. Edit the wording here; ranking and evidence are computed from data.
+version: 1
+actions:
+  delivery_delay:       {department: "Logistics", owner: Logistics head, action: "Audit courier SLAs for the affected lanes; add buffer to promised dates; escalate or reroute the worst courier-region pairs.", metric: on_time_delivery}
+  damaged_packaging:    {department: "Fulfilment & Supply Chain", owner: Fulfilment head, action: "Review packing standards for fragile categories at the hub concerned; add protective packaging; track damage claims per hub.", metric: return_rate}
+  wrong_item:           {department: "Fulfilment & Supply Chain", owner: Fulfilment head, action: "Add scan-to-pack verification at dispatch; audit the pick-pack stations with the most wrong-item reports.", metric: return_rate}
+  poor_quality:         {department: "Category & Catalogue", owner: Category and sourcing head, action: "Quarantine the suspect batch or supplier; run incoming-quality checks on the affected sub-category; delist repeat offenders.", metric: avg_rating}
+  not_as_described:     {department: "Category & Catalogue", owner: Catalogue head, action: "Fix listing content (images, specifications, claims) for the products most often named; add a content review step before launch.", metric: avg_rating}
+  size_fit:             {department: "Category & Catalogue", owner: Category head (Fashion), action: "Standardise size charts per brand; show fit guidance and real-customer fit feedback on the product page.", metric: return_rate}
+  stale_expired:        {department: "Fulfilment & Supply Chain", owner: Supply chain head, action: "Inspect cold chain and shelf-life controls at the dark store concerned; enforce minimum remaining shelf life at dispatch.", metric: return_rate}
+  refund_delay:         {department: "Finance Operations", owner: Finance operations head, action: "Shorten the refund payout cycle or communicate it clearly at return time; clear the backlog; give customers refund tracking.", metric: avg_resolution_hours}
+  return_pickup_issue:  {department: "Logistics", owner: Reverse-logistics head, action: "Add pickup-attempt tracking and automatic rescheduling; penalise missed pickups in the courier contract.", metric: avg_resolution_hours}
+  payment_failure:      {department: "Engineering & Payments", owner: Payments and engineering lead, action: "Check gateway success rates by hour and bank; add a fallback gateway and retry flow, especially for peak sale days.", metric: avg_rating}
+  double_charge:        {department: "Engineering & Payments", owner: Payments and engineering lead, action: "Add idempotency on payment requests; auto-reverse duplicate charges and notify the customer.", metric: csat}
+  price_discrepancy:    {department: "Pricing & Marketplace", owner: Pricing head, action: "Sync price feeds between listing, cart and checkout; alert when displayed and charged prices differ.", metric: avg_rating}
+  hidden_charges:       {department: "Pricing & Marketplace", owner: Pricing and marketplace head, action: "Show shipping and fees on the listing and cart, not only at the final step; audit marketplace sellers for fee disclosure.", metric: avg_rating}
+  app_crash:            {department: "Engineering & Payments", owner: Engineering lead (mobile), action: "Triage crash reports for the current release by device and OS version; hotfix or roll back; add a staged rollout gate.", metric: avg_rating}
+  checkout_bug:         {department: "Engineering & Payments", owner: Engineering lead (web and app), action: "Reproduce the coupon and checkout failures named; fix and add regression tests on the checkout path.", metric: avg_rating}
+  unresponsive_support: {department: "Customer Support", owner: Customer support head, action: "Check staffing and queue backlog in the affected region or vendor; set first-response targets and alerts.", metric: csat}
+  rude_support:         {department: "Customer Support", owner: Customer support head, action: "Review the flagged conversations; coach agents; add tone checks to quality audits.", metric: csat}

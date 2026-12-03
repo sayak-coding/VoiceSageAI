@@ -1,0 +1,15 @@
+{
+  "dashboard_url": "http://localhost:8000",
+  "cooldown_days": 7,
+  "slack": { "webhook_env": "VOICESAGE_SLACK_WEBHOOK" },
+  "email": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "starttls": true,
+    "username": "alerts@example.com",
+    "password_env": "VOICESAGE_SMTP_PASSWORD",
+    "from": "alerts@example.com",
+    "to": ["ops@example.com"],
+    "by_department": { "Logistics": ["logistics-head@example.com"] }
+  }
+}

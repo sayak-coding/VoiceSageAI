@@ -1,0 +1,8 @@
+{
+  "issuer": "https://login.microsoftonline.com/<tenant-id>/v2.0",
+  "client_id": "<application-id>",
+  "client_secret_env": "VOICESAGE_SSO_SECRET",
+  "redirect_uri": "https://voicesage.example.com/api/v1/sso/callback",
+  "scopes": "openid email profile",
+  "allowed_email_domains": ["example.com"]
+}

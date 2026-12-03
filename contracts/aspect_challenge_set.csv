@@ -1,0 +1,21 @@
+id,language,text,aspects
+AS01,en,Delivery was fast but the packaging was damaged,fast_delivery:positive|damaged_packaging:negative
+AS02,en,The fabric quality is great but the delivery was very late,great_quality:positive|delivery_delay:negative
+AS03,en,Good value for the price but customer support never replied to my emails,good_value:positive|unresponsive_support:negative
+AS04,en,The app crashed twice at checkout however the support team was really helpful,app_crash:negative|helpful_support:positive
+AS05,en,Quality is poor and the refund is taking forever,poor_quality:negative|refund_delay:negative
+AS06,en,Arrived a day early and the product works perfectly,fast_delivery:positive|great_quality:positive
+AS07,en,Nice product though I received the wrong size and the return pickup never happened,great_quality:positive|size_fit:negative|return_pickup_issue:negative
+AS08,en,Support was rude but they did fix the refund quickly,rude_support:negative|helpful_support:positive
+AS09,en,Price is cheaper than the shop but the item was not as described,good_value:positive|not_as_described:negative
+AS10,en,Delivered on time and well packed,fast_delivery:positive
+AS11,en,Terrible quality,poor_quality:negative
+AS12,en,Money was deducted twice and the app keeps crashing,double_charge:negative|app_crash:negative
+AS13,hinglish,Delivery bahut fast thi lekin packaging kharab tha,fast_delivery:positive|damaged_packaging:negative
+AS14,hinglish,Quality ekdum badhiya hai par delivery me bahut der hui,great_quality:positive|delivery_delay:negative
+AS15,hinglish,Price kam hai magar product description jaisa nahi tha,good_value:positive|not_as_described:negative
+AS16,hinglish,Support ne help ki lekin refund abhi tak nahi mila,helpful_support:positive|refund_delay:negative
+AS17,hinglish,App baar baar crash ho raha hai aur payment do baar kat gaya,app_crash:negative|double_charge:negative
+AS18,hi,डिलीवरी तेज थी लेकिन पैकेजिंग खराब थी,fast_delivery:positive|damaged_packaging:negative
+AS19,hi,क्वालिटी बहुत अच्छी है पर डिलीवरी में बहुत देर हुई,great_quality:positive|delivery_delay:negative
+AS20,hi,दाम कम है लेकिन सपोर्ट ने कोई जवाब नहीं दिया,good_value:positive|unresponsive_support:negative

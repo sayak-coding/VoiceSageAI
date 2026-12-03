@@ -1,0 +1,18 @@
+# Adds an HTTPS front door (Caddy gets and renews a certificate by itself).
+#   $env:DOMAIN = "voicesage.example.com"        # a real name pointing at this machine, ports 80 and 443 open
+#   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d
+# For a trial on one computer leave DOMAIN unset: Caddy then serves https://localhost with its own local certificate.
+services:
+  api:
+    # the API only listens on loopback + the internal network; the proxy's address is the one it trusts for X-Forwarded-For
+    command: ["python", "-m", "voicesageai.api", "--db", "data/current.json", "--users", "data/users.json",
+              "--host", "0.0.0.0", "--port", "8000", "--behind-proxy", "*"]
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    environment: { DOMAIN: "${DOMAIN:-localhost}" }
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  caddy_data:

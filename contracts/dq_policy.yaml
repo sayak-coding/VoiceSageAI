@@ -1,0 +1,83 @@
+# Data-quality policy for the VoiceSageAI clean layer.
+# Every rule the cleaner applies is declared here or in quality/cleaner.py and logged to the audit trail.
+as_of: "today"                 # latest legitimate business date ("today" = the run date, or fix one as YYYY-MM-DD for a replay); later timestamps are "future dates"
+future_tolerance_days: 1
+
+# Columns that cannot be recovered when missing: filled with the literal "Unknown" (flagged in audit).
+unknown_fill:
+  customers: [city]
+  products: [brand]
+  orders: [payment_method]
+  deliveries: [courier]
+
+# Columns that become nullable in the CLEAN layer because an unrecoverable bad value is nulled, not invented.
+clean_nullable:
+  deliveries: [refund_amount]
+  orders: [status]
+
+language_aliases:
+  english: en
+  eng: en
+  en: en
+  hindi: hi
+  hi: hi
+  hinglish: hinglish
+  portuguese: pt
+  portugues: pt
+  pt-br: pt
+  pt_br: pt
+  pt: pt
+  bengali: bn
+  bangla: bn
+  marathi: mr
+  telugu: te
+  tamil: ta
+  gujarati: gu
+  urdu: ur
+  kannada: kn
+  odia: or
+  oriya: or
+  malayalam: ml
+  punjabi: pa
+  bn: bn
+  mr: mr
+  te: te
+  ta: ta
+  gu: gu
+  ur: ur
+  kn: kn
+  or: or
+  ml: ml
+  pa: pa
+
+near_duplicate:
+  window_seconds: 300
+  min_text_chars: 15
+
+spam:
+  threshold: 2.0
+  url_pattern: "(https?://|www\\.|bit\\.ly|\\b[a-z0-9-]+\\.(?:com|in|net|example)\\b)"
+  promo_terms:
+    - buy now
+    - click
+    - whatsapp
+    - followers
+    - free voucher
+    - free gift
+    - earn rs
+    - earn ₹
+    - daily from home
+    - best price guaranteed
+    - exclusive
+    - cheap
+  weights: {url: 2.0, promo_term: 1.0, repetition: 1.5, anonymous_five_star: 0.5, shouting: 0.5}
+
+pii:
+  mask_phone: "[PHONE]"
+  mask_email: "[EMAIL]"
+
+# Monetary columns where a negative value is a sign error and is repaired with abs().
+sign_flip_columns: [mrp, unit_cost, order_value, discount, shipping_fee, unit_price]
+# What to do with an out-of-range value that cannot be repaired: "null" (default) or "quarantine" (drop the row).
+range_violation_action:
+  order_items.quantity: quarantine

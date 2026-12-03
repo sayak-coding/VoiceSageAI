@@ -1,0 +1,15 @@
+# Runtime dependencies (Phase 0 - 3): data engine, quality, warehouse, NLP.
+# Later phases add their own (fastapi, ...); see pyproject.toml extras.
+pandas>=2.2,<3
+numpy>=1.26
+scikit-learn>=1.4,<2   # Phase 3 NLP engine (joblib ships with it)
+scipy>=1.10             # Phase 4 Poisson tail probabilities (also a scikit-learn dependency)
+pyyaml>=6.0
+# Warehouse engine. Optional at run time: if DuckDB cannot be imported (e.g. blocked by a Windows security
+# policy) the pipeline falls back to SQLite automatically, or run it with --engine sqlite.
+duckdb>=1.0
+fastapi>=0.110         # Phase 5 API (serves the dashboard too)
+uvicorn>=0.29          # Phase 5 web server
+PyJWT[crypto]>=2.8      # single sign-on (OpenID Connect); only used when data/sso.json exists
+sentence-transformers>=3.0   # multilingual transformer (default text model; pulls in PyTorch). If it cannot load, the pipeline falls back to TF-IDF by itself.
+indic-transliteration>=2.3     # only for the romanised-text benchmark

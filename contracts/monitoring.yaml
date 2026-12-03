@@ -1,0 +1,24 @@
+# Operational thresholds. Edit here, not in code. Status ladder: OK < INFO < WARN < ALERT.
+version: 1
+freshness:
+  max_source_lag_days: 14     # newest order, ticket and feedback dates may differ by at most this (one feed has stopped)
+  max_age_days: 3             # newest data may be at most this old ...
+  check_wall_clock: false     # ... but only enforced when true (the synthetic demo data is historic, so it is off by default)
+volume:
+  warn_pct: 30                # row count of a table changed more than this versus the previous run
+  alert_pct: 50
+  weekly_warn_pct: 40         # last complete week of feedback versus the median of the 12 weeks before it
+quality:
+  quarantine_warn_pct: 5      # share of input rows rejected to quarantine, per table
+  quarantine_alert_pct: 10
+  delta_warn_pts: 2           # rise versus the previous run, in percentage points
+drift:
+  window_days: 90             # recent window compared with everything before it
+  min_rows: 300               # below this the comparison is skipped, not guessed
+  psi_warn: 0.10              # population stability index: 0.10 small shift, 0.25 large shift
+  psi_alert: 0.25
+model:
+  challenge_min_accuracy: 0.75   # independent hand-written set; below this the model has regressed
+  low_conf_cut: 0.5
+  low_conf_warn_increase_pts: 5  # share of low-confidence predictions, recent minus reference
+  oov_warn_increase_pts: 3       # share of words the model never saw in training, recent minus reference

@@ -1,0 +1,25 @@
+# Scenario: issues deliberately planted into the synthetic InsightRetail India world.
+# The NLP + analytics layers are later scored on whether they recover these.
+# Scope fields accept ALL as wildcard. severity 0..1 interpolates the theme's
+# base_rate -> max_rate inside the scope window.
+version: 1
+simulation:
+  start_date: 2024-01-01
+  end_date: 2025-12-31
+issues:
+  - {id: P01, theme: delivery_delay,        category: Fashion,         sub_category: ALL,        region: East,    channel: ALL,         start_date: 2025-03-01, end_date: 2025-06-30, severity: 0.80, story: "East-region courier capacity crunch hits Fashion; fixed by July 2025"}
+  - {id: P02, theme: refund_delay,          category: ALL,             sub_category: ALL,        region: ALL,     channel: ALL,         start_date: 2025-05-15, end_date: 2025-12-31, severity: 0.70, story: "Refund policy change moves payouts to a 7-10 day batch run"}
+  - {id: P03, theme: poor_quality,          category: Electronics,     sub_category: Earphones & Speakers, region: ALL, channel: ALL, start_date: 2024-09-01, end_date: 2024-12-15, severity: 0.60, story: "Defective audio batch from one supplier"}
+  - {id: P04, theme: app_crash,             category: ALL,             sub_category: ALL,        region: ALL,     channel: App,         start_date: 2025-08-01, end_date: 2025-09-15, severity: 0.75, story: "App release 4.2 crashes on checkout for older Android devices"}
+  - {id: P05, theme: size_fit,              category: Fashion,         sub_category: Ethnic Wear, region: ALL,    channel: ALL,         start_date: 2024-01-01, end_date: 2025-12-31, severity: 0.50, story: "Chronic: inconsistent size charts on ethnic wear"}
+  - {id: P06, theme: payment_failure,       category: ALL,             sub_category: ALL,        region: ALL,     channel: Website,     start_date: 2024-11-01, end_date: 2024-11-30, severity: 0.60, story: "Festive-season traffic overwhelms the website payment gateway"}
+  - {id: P07, theme: stale_expired,         category: Grocery,         sub_category: ALL,        region: South,   channel: ALL,         start_date: 2025-01-10, end_date: 2025-02-28, severity: 0.85, story: "Cold-chain failure at the South dark store"}
+  - {id: P08, theme: unresponsive_support,  category: ALL,             sub_category: ALL,        region: Central, channel: ALL,         start_date: 2025-09-01, end_date: 2025-12-31, severity: 0.65, story: "Central support vendor understaffed after contract change"}
+  - {id: P09, theme: hidden_charges,        category: ALL,             sub_category: ALL,        region: ALL,     channel: Marketplace, start_date: 2024-06-01, end_date: 2024-08-31, severity: 0.55, story: "Marketplace listings show shipping fee only at final step"}
+  - {id: P10, theme: damaged_packaging,     category: Home & Kitchen,  sub_category: ALL,        region: West,    channel: ALL,         start_date: 2024-11-01, end_date: 2025-01-31, severity: 0.50, story: "Festive overload: fragile cookware packed poorly in West hub"}
+  # 2026: issues that appear when the feed is extended past 2025 (ignored when the feed ends 2025-12-31)
+  - {id: P11, theme: payment_failure,       category: ALL,             sub_category: ALL,        region: ALL,     channel: App,         start_date: 2026-02-05, end_date: 2026-03-10, severity: 0.65, story: "UPI gateway migration causes checkout timeouts in the app"}
+  - {id: P12, theme: hidden_charges,        category: ALL,             sub_category: ALL,        region: ALL,     channel: Marketplace, start_date: 2026-05-01, end_date: 2026-06-30, severity: 0.55, story: "A new convenience fee is added late in marketplace checkout"}
+  - {id: P13, theme: delivery_delay,        category: ALL,             sub_category: ALL,        region: South,   channel: ALL,         start_date: 2026-08-10, end_date: 2026-09-20, severity: 0.70, story: "Monsoon flooding disrupts the southern courier hubs"}
+  - {id: P14, theme: damaged_packaging,     category: Electronics,     sub_category: ALL,        region: West,    channel: ALL,         start_date: 2026-09-25, end_date: 2026-12-31, severity: 0.65, story: "Festive-season packaging shortage after a supplier change"}
+  - {id: P15, theme: stale_expired,         category: Grocery,         sub_category: ALL,        region: North,   channel: ALL,         start_date: 2026-10-01, end_date: 2026-12-31, severity: 0.80, story: "Cold-chain failure at the northern warehouse"}

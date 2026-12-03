@@ -1,0 +1,7 @@
+# Development tools: tests, linting, formatting.
+-r requirements.txt
+pytest>=8.0
+httpx>=0.27            # lets the API tests call the app in-process
+ruff>=0.5
+# browser tests (tests/e2e): also run `playwright install chromium` once
+playwright>=1.44
